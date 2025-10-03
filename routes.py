@@ -1,6 +1,5 @@
-
 from flask import Blueprint, request, jsonify
-from groq_service import generate_titles_with_groq
+from openai_service import generate_titles_with_openai
 
 # Blueprint oluştur
 main_routes = Blueprint('main_routes', __name__)
@@ -11,20 +10,18 @@ def handle_generate_titles():
     Başlık üretme için API endpoint'i.
     """
     data = request.get_json()
-    if not data:
-        return jsonify({"error": "Geçersiz JSON verisi"}), 400
-
+    api_key = data.get('api_key')
     topic = data.get('topic')
     category = data.get('category')
     tone = data.get('tone')
     language = data.get('language')
+    model = data.get('model', 'gpt-3.5-turbo')  # Default to 'gpt-4' if no model is provided
 
-    if not all([topic, category, tone, language]):
-        return jsonify({"error": "Eksik alanlar: topic, category, tone, language gerekli"}), 400
+    if not all([api_key, topic, category, tone, language]):
+        return jsonify({"error": "Eksik alanlar: api_key, topic, category, tone, language gerekli"}), 400
 
-    titles = generate_titles_with_groq(topic, category, tone, language)
-
-    if not titles:
-        return jsonify({"error": "Başlık üretilemedi. Backend loglarını kontrol edin."}), 500
-
-    return jsonify({"titles": titles})
+    try:
+        titles = generate_titles_with_openai(api_key, topic, category, tone, language, model)
+        return jsonify({"titles": titles})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500

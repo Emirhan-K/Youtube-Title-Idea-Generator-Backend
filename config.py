@@ -4,10 +4,8 @@ from dotenv import load_dotenv
 # .env dosyasındaki ortam değişkenlerini yükle
 load_dotenv()
 
-# --- Groq API Ayarları ---
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-MODEL_NAME = "llama-3.3-70b-versatile" # Kullanıcının belirttiği model
-API_URL = "https://api.groq.com/openai/v1/chat/completions"
+# --- OpenAI API Ayarları ---
+OPENAI_API_URL = "https://api.openai.com/v1/chat/completions"
 
 # --- Prompt Ayarları ---
 TITLE_PROMPT = """
